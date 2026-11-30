@@ -81,3 +81,20 @@ document.querySelectorAll("#galleryGrid img").forEach((img) =>
       "repeating-linear-gradient(45deg,#14111a,#14111a 10px,#1a1620 10px,#1a1620 20px)";
   })
 );
+
+/* Hero YouTube video */
+(function () {
+  const box = $("#heroVideo");
+  if (!box || !CONFIG.heroVideoUrl) return;
+  const m = CONFIG.heroVideoUrl.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
+  if (!m) return;
+  const id = m[1];
+  const iframe = document.createElement("iframe");
+  iframe.src = "https://www.youtube-nocookie.com/embed/" + id +
+    "?autoplay=1&mute=1&loop=1&playlist=" + id + "&rel=0&modestbranding=1&playsinline=1";
+  iframe.title = "Rack City RP video";
+  iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  iframe.allowFullscreen = true;
+  iframe.loading = "lazy";
+  box.replaceChildren(iframe);
+})();

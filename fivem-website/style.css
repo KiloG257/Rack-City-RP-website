@@ -282,3 +282,21 @@ a { color: inherit; text-decoration: none; }
 .hero-info li::marker { color: var(--red); }
 .hero-info .notice.block { margin-top: 22px; }
 @media (min-width: 961px) { .hero-art { align-self: start; position: sticky; top: 130px; } }
+
+/* ---------- HERO VIDEO ---------- */
+.video-frame {
+  position: relative; width: min(600px, 100%);
+  filter: drop-shadow(0 0 18px rgba(224, 42, 42, .45));
+  animation: frameGlow 3.5s ease-in-out infinite;
+}
+@keyframes frameGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(224, 42, 42, .3)); }
+  50%      { filter: drop-shadow(0 0 34px rgba(255, 40, 30, .85)); }
+}
+.hero-video {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0a090c;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+@media (max-width: 960px) { .video-frame { width: min(520px, 100%); } }
+.hero-video img, .hero-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.hero-video img { object-fit: cover; }
